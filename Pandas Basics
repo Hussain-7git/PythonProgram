@@ -1,0 +1,291 @@
+Python pandas programs  
+ 
+pandas  is a Python library used for working with data.  
+It makes it easy to handle  tables  (like Excel spreadsheets or SQL tables).  
+Helps you store, clean, analyze, and visualize data.   
+ 
+Series →  a one -dimensional list (like a column).  
+DataFrame →  a two -dimensional table (rows & columns).  
+ 
+Basic programs  
+  
+Q1: A Grocery Shop  wants to analyze its weekly sales so write a p ython program using 
+Pandas to store daily sales data (Mon –Sun) and calculate the total weekly sales for business 
+performance reporting.  
+ 
+import pandas as pd  
+# DataFrame for daily sales  
+data = {'Day': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],  
+        'Sales': [1200, 1500, 1100, 1800, 2000]}  
+df = pd.DataFrame(data)  
+print( "\n  SUM OPERATION (Daily Sales) ") 
+print("Total Sales:", df['Sales'].sum())  
+Output:  
+SUM OPERATION (Daily Sales)  
+Total Sales: 7600  
+  
+Q2: In TCS company, the HR  needs  to find all employees working in a particular department 
+(e.g., "IT").  Write a Python program  to create an employee names and their departments  
+and display all employees belonging to the IT department.  
+ 
+import pandas as pd  
+data = {'Employee': ['John', 'Sara', 'Mike', 'Anna'],  
+
+        'Department': ['IT', 'HR', 'Finance', 'IT']}  
+df = pd.DataFrame(data)  
+ 
+print(" \n  SEARCH OPERATION (Employees in IT) ")  
+search_result = df[df['Department'] == 'IT']  
+print(search_result)   
+  
+Output:  
+SEARCH OPERATION  (Employees in IT)  
+  Employee Department  
+0     John         IT  
+3     Anna         IT  
+  
+Q3: An e -commerce website stores product details inc luding Product Name, Price, and 
+Stock.  For inventory checking, only the Prod uct Name and Stock are required, for that w rite 
+a Python program to remove the ' Price' column from the table . 
+ 
+import pandas as pd  
+data = {'Product': ['Laptop', 'Mouse', 'Keyboard'],  
+        'Price': [70000, 500, 1500],  
+        'Stock': [10, 100, 50]}  
+df = pd.DataFrame(data)  
+ 
+print(" \n  REMOVE COLUMN (Price Column) ---") 
+df_removed = df.drop(columns=['Price'])  
+print(df_removed)  
+ 
+Outpu t:  
+ 
+REMOVE COLUMN (Price Column)   
+    Product  Stock  
+0 Laptop     10  
+1 Mouse    100  
+2 Keyboard     50  
+  
+ 
+ 
+ 
+
+ 
+Q4: A digital library database stores details of available books (Title & Author).  
+Write a Python program to append a newly added book into the table  dynamically and 
+display the updated list.  
+ 
+import pandas as pd  
+data = {'Title': ['Book A', 'Book B'],  
+        'Author': ['Author1', 'Author2']}  
+df = pd.DataFrame(data)  
+ 
+print(" \n  APPEND OPERATION (New Book)  ")  
+new_book = {'Title': 'Book C', 'A uthor': 'Author3'}  
+df = df._append(new_book, ignore_index=True)  
+print(df)  
+ 
+Output:  
+APPEND OPERATION (New Book)  
+    Title   Author  
+0 Book A  Author1  
+1 Book B  Author2  
+2 Book C  Author3  
+ 
+Q5. A hospital is updating its database to follow a new naming standard for patient 
+details . 
+Write a Python pro gram using Pandas to rename the columns from Name & Age to 
+Patient_Name & Patient_Age.  
+ 
+import pandas as pd  
+ 
+# Create DataFrame  
+data = {'Name': ['Raj', 'Priya', 'Amit'],  
+        'Age': [30, 25, 40]}  
+df = pd.DataFrame(data)  
+# Rename Columns  
+df_renamed = df.rename(columns={'Name': 'Patient_Name', 'Age': 'Patient_Age'})  
+print(" \n Rename ") 
+print(df_renamed)  
+ 
+Output:  
+ 
+
+Rename  
+  Patient_Name  Patient_Age  
+0          Raj           30  
+1        Priya           25  
+2         Amit           40  
+ 
+ 
+ 
+Intermediate  Program   
+ 
+ 
+Q6. A streaming service wants to display movies based on audience ratings to highlight 
+the top -rated ones.  
+Write a Python program using Pandas to:  
+ Accept movie  names and ratings . 
+ Sort the movies in descending order of ratings.  
+ Display the ranked movie list.  
+ 
+import pandas as pd  
+ 
+# Create DataFrame  
+data = {'Movie': ['Inception', 'Avatar', 'Titanic', 'The Dark Knight'],  
+        'Rating': [8.8, 7.8, 7.9, 9.0]}  
+df = pd.DataFrame(data)  
+ 
+# Sort b y Rating in Descending Order  
+sorted_df = df.sort_values(by='Rating', ascending=False)  
+ 
+print( "\n Movies Sorted by Ratings ") 
+print(sorted_df)  
+ 
+Output:  
+ 
+Movies Sorted by Ratings  
+             Movie  Rating  
+3  The Dark Knight     9.0  
+0        Inception     8.8 
+2          Titanic     7.9  
+1           Avatar     7.8  
+ 
+ 
+
+Q7. A school wants to update the attendance record of students in real -time.  
+Write a Python program using Pandas to:  
+ Create a student names and their attendance count . 
+ Update the attendance for a specific student entered by the user.  
+ Display the updated table.  
+ 
+import pandas as pd  
+ 
+data = {'Student': ['John', 'Sara', 'Mike'],  
+        'Attendance': [18, 20, 15]}  
+df = pd.DataFrame(data)  
+ 
+print(" \n Current Attendance Data ") 
+print(df)  
+ 
+# Get user input  
+name_to_update = input(" \nEnter student name to update attendance: ").strip()  
+new_attendance = int(input("Enter new attendance count: "))  
+ 
+# Check if student exists  
+if name_to_update in df['Student'].values:  
+    df.loc[df['Student'] == name_ to_update, 'Attendance'] = new_attendance  
+    print(" \n Updated Attendance data ") 
+    print(df)  
+else: 
+    print(f" \nStudent '{name_to_update}' not found in the record.")  
+ 
+Output:  
+ 
+Current Attendance Data  
+  Student  Attendance  
+0    John          18 
+1    Sara          20  
+2    Mike          15  
+ 
+Enter student name to update attendance: John  
+Enter new attendance count: 20  
+ 
+Updated Attendance  data  
+  Student  Attendance  
+0    John          20  
+1    Sara          20  
+2    Mike          15  
+ 
+ 
+
+ 
+Q8. A power distribution company wants to calculate the total electricity usage for each 
+city to plan future power supply.  
+Write a Python program using Pandas to input city -wise electricity usage and display the 
+total usage per city.  
+ 
+import pandas as pd  
+ 
+data = {'City': ['Delhi', 'Mumbai', 'Delhi', 'Chennai', 'Mumbai'],  
+        'Usage': [120, 150, 130, 110, 160]}  
+df = pd.DataFrame(data)  
+ 
+# Group by City and Sum Usage  
+grouped_df = df.groupby('City')['Usage'].sum()  
+ 
+print(" \n  Total Electricity Usage by City ") 
+print(grouped_df)  
+ 
+Output:  
+Total Electricity Usage by City  
+City 
+Chennai    110  
+Delhi      250  
+Mumbai     310  
+Name: Usage, dtype: int64  
+ 
+Q9. A retail store manager needs to Identify the top-performing salesperson  based on 
+monthly sales data.  
+Write a Python program using Pandas to input sales figures and display the salesperson 
+with the highest sales.  
+ 
+import pandas as pd  
+ 
+# Create DataFrame  
+data = {'Salesperson': ['Alice', 'Bob', 'Charlie', 'David'],  
+        'Sales': [50000, 75000, 62000, 80000]}  
+df = pd.DataFrame(data)  
+ 
+# Find Salesperson with Maximum Sales  
+max_salesperson = df.loc[df['Sales'].idxmax() ] 
+ 
+print(" \n Top Performing Salesperson ") 
+print(f"Name: {max_salesperson['Salesperson']}, Sales: {max_salesperson['Sales']}")  
+
+ 
+Output:  
+ 
+Top Performing Salesperson  
+Name: David, Sales: 80000  
+ 
+Q10 : A company stores employees’ details including Name, Phone, and Email.  
+For data privacy, the Phone column needs to be extracted separately and removed from 
+the main DataFrame.  
+Write a Python program to pop the 'Phone' column and display both the poppe d data and 
+the updated table . 
+ 
+import pandas as pd  
+data = {'Name': ['Alex', 'Brian', 'Cathy'],  
+        'Phone': ['12345', '67890', '54321'],  
+        'Email': ['alex@mail.com', 
+'brian@mail.com', 'cathy@mail.com']}  
+df = pd.DataFrame(data)  
+ 
+print(" \n POP OPE RATION (Remove Phone 
+Column)  ") 
+phone_col = df.pop('P hone')  
+print("Popped Phone Column: \n", phone_col)  
+print("DataFrame After Pop: \n", df)  
+ 
+Output:  
+POP OPERATION (Remove Phone Column)  
+Popped Phone Column:  
+0 12345  
+1 67890  
+2 54321  
+DataFrame After Pop:  
+     Name           Email  
+0 Alex   alex@mail.com  
+1 Brian  brian@mail.com  
+2 Cathy  cathy@mail.com  
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
