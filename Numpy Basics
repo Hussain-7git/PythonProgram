@@ -1,0 +1,149 @@
+1.	Allocate Even Seat Numbers in a Cinema Hall
+Question: A cinema hall assigns even-numbered seats in the front row to VIP guests. Write a
+NumPy program to generate all even seat numbers from 2 to 20.
+Code:
+import numpy as np
+vip_seats = np.arange(2, 21, 2)
+print('VIP Seat Numbers:', vip_seats)
+Output:
+VIP Seat Numbers: [ 2  4  6  8 10 12 14 16 18 20]
+
+2.	Arrange Products on Shelves (Reshape Array)
+Question: A store arranges 9 products into a 3x3 display rack. Reshape a 1D array into 2D.
+Code:
+products = np.arange(1, 10)
+display_rack = products.reshape(3, 3)
+print('3x3 Display Rack:\n', display_rack)
+Output:
+3x3 Display Rack:
+[[1 2 3]
+[4 5 6]
+[7 8 9]]
+
+3.	Find Highest and Lowest Sales
+Question: Given sales data, find the maximum and minimum sales values.
+Code:
+sales = np.array([12, 45, 67, 23, 89, 34])
+print('Maximum Sales:', np.max(sales))
+print('Minimum Sales:', np.min(sales))
+Output:
+Maximum Sales: 89
+Minimum Sales: 12
+
+4.	Analyze Student Scores (Mean, Median, Std)
+Question: A teacher wants to analyze exam scores of 5 students to find mean, median, and
+standard deviation.
+Code:
+scores = np.array([10, 20, 30, 40, 50])
+print('Mean:', np.mean(scores))
+print('Median:', np.median(scores))
+print('Standard Deviation:', np.std(scores))
+Output:
+Mean: 30.0
+Median: 30.0
+Standard Deviation: 14.142135623730951
+
+5.	Calculate Profit Contribution (Matrix Multiplication)
+Question: Two factories produce items, and the profit per item is given. Use matrix multiplication to
+calculate total profit.
+Code:
+factory_output = np.array([[1, 2], [3, 4]])
+profit_per_item = np.array([[5, 6], [7, 8]])
+result = np.dot(factory_output, profit_per_item)
+print('Total Profit:\n', result)
+Output:
+Total Profit:
+[[19 22]
+[43 50]]
+
+6.	Combine Monthly Revenue (Element-wise Operations)
+Question: Two branches record monthly revenues. Find combined revenue and revenue growth.
+Code:
+branch1 = np.array([1, 2, 3])
+branch2 = np.array([4, 5, 6])
+print('Total Revenue:', branch1 + branch2)
+print('Revenue Growth:', branch1 * branch2)
+Output:
+Total Revenue: [5 7 9]
+Revenue Growth: [ 4 10 18]
+
+7.	Remove Duplicate Customer IDs
+Question: A system has duplicate customer IDs. Find unique IDs.
+Code:
+customer_ids = np.array([1, 2, 2, 3, 4, 4, 5, 5, 6])
+unique_ids = np.unique(customer_ids)
+print('Unique Customer IDs:', unique_ids)
+Output:
+Unique Customer IDs: [1 2 3 4 5 6]
+
+8.	Sort Employee Salaries
+Question: Sort the salary list of employees in ascending order.
+Code:
+salaries = np.array([34, 12, 89, 56, 23, 67])
+sorted_salaries = np.sort(salaries)
+print('Sorted Salaries:', sorted_salaries)
+Output:
+Sorted Salaries: [12 23 34 56 67 89]
+
+9.	Generate Random Lottery Numbers
+Question: A lottery system generates a 3x3 matrix of random numbers between 1 and 10.
+Code:
+lottery_numbers = np.random.randint(1, 11, size=(3, 3))
+print('Lottery Matrix:\n', lottery_numbers)
+Output:
+Example Output (random):
+[[ 3  7  1]
+[ 9  5  2]
+[ 6 10  4]]
+
+10.	Filter Students Scoring Above 30
+Question: From an array of marks, filter only the students scoring more than 30.
+Code:
+marks = np.array([10, 25, 30, 45, 50])
+passed = marks[marks > 30]
+print('Marks > 30:', passed)
+Output:
+Marks > 30: [45 50]
+
+11.	Copy One Item from Warehouse A to Warehouse B
+Question: Copy one product from Warehouse A into Warehouse B at the same position.
+Code:
+
+warehouse_A = np.array([[1, 2],[3, 4]])
+warehouse_B = np.array([[5, 6],[7, 8]])
+warehouse_B[0, 0] = warehouse_A[0, 0]
+print('Warehouse A:\n', warehouse_A)
+print('Warehouse B after transfer:\n', warehouse_B)
+Output:
+Warehouse A:
+[[1 2]
+[3 4]]
+Warehouse B after transfer:
+[[1 6]
+[7 8]]
+
+12. Copy Entire Row of Student Data
+Question: Copy the first row of class A into the second row of class B.
+Code:
+class_A = np.array([[10, 20],[30, 40]])
+class_B = np.array([[50, 60],[70, 80]])
+class_B[1] = class_A[0]
+print('Class A:\n', class_A)
+print('Class B after transfer:\n', class_B)
+Output:
+Class A:
+[[10 20]
+[30 40]]
+Class B after transfer:
+[[50 60]
+[10 20]]
+
+13. Compare Actual vs Target Production
+Question: Compare actual production with target and display whether target is met or not.
+Code:
+target = np.array([100, 200, 300, 400])
+actual = np.array([90, 210, 290, 410])
+status = np.where(actual >= target, 'Met', 'Not Met')
+print('Production Status:', status)
+Output:
+Production Status: ['Not Met' 'Met' 'Not Met' 'Met']
